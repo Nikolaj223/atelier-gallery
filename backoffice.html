@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Atelier Marea · Панель управления</title>
+    <meta
+      name="description"
+      content="Панель управления картинами, заказами и покупателями галереи Atelier Marea."
+    >
+    <link rel="stylesheet" href="./studio/css/gallery.css">
+    <link rel="stylesheet" href="./studio/css/console.css">
+    <link rel="stylesheet" href="./modules/flash/flash.css">
+    <link rel="stylesheet" href="./screens/backoffice/backoffice.css">
+    <script src="./core/helpers/ui.js" defer></script>
+    <script src="./core/content/source.js" defer></script>
+    <script src="./core/storage/vault.js" defer></script>
+    <script src="./core/session/session.js" defer></script>
+    <script src="./modules/flash/flash.js" defer></script>
+    <script src="./screens/backoffice/backoffice.js" defer></script>
+  </head>
+  <body class="console-body">
+    <section class="console-login" id="consoleLogin">
+      <div class="console-login-card">
+        <div class="console-preview">
+          <img id="consolePreviewImage" src="./studio/media/paintings/blue-harbor.svg" alt="Картина из галереи">
+          <div class="console-preview-copy">
+            <p class="section-tag">Панель управления</p>
+            <h1>Каталог, заказы и клиенты</h1>
+          </div>
+        </div>
+
+        <div class="console-form-wrap">
+          <a class="identity" href="./index.html">
+            <span class="identity-mark">AM</span>
+            <span class="identity-copy">
+              <strong>Atelier Marea</strong>
+              <span>Внутренняя панель</span>
+            </span>
+          </a>
+
+          <form class="stack" id="consoleLoginForm">
+            <label class="field">
+              <span>E-mail администратора</span>
+              <input class="input" name="email" type="email" autocomplete="email" required>
+            </label>
+            <label class="field">
+              <span>Пароль</span>
+              <input class="input" name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button class="action action-primary" type="submit">Войти в панель</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="console-app" id="consoleApp" hidden>
+      <aside class="console-sidebar">
+        <a class="identity" href="./index.html">
+          <span class="identity-mark">AM</span>
+          <span class="identity-copy">
+            <strong>Atelier Marea</strong>
+            <span>Панель управления</span>
+          </span>
+        </a>
+
+        <nav class="console-nav" id="consoleNav">
+          <button class="is-active" type="button" data-panel="overview">Обзор</button>
+          <button type="button" data-panel="works">Картины</button>
+          <button type="button" data-panel="orders">Заказы</button>
+          <button type="button" data-panel="buyers">Покупатели</button>
+        </nav>
+
+        <button class="action action-muted" id="consoleSignOut" type="button">Выйти</button>
+        <a class="action action-outline" href="./index.html">На витрину</a>
+      </aside>
+
+      <main class="console-main">
+        <div class="console-head">
+          <div>
+            <p class="section-tag">Панель управления</p>
+            <h1>Работы, продажи и покупатели</h1>
+            <p>Здесь удобно держать под рукой каталог, входящие заявки и список клиентов.</p>
+          </div>
+          <span class="session-badge" id="consoleAdminName"></span>
+        </div>
+
+        <section class="console-panel is-active" data-panel="overview">
+          <div class="stats-grid" id="overviewStats"></div>
+          <div class="dual-grid">
+            <article class="console-card">
+              <h2>Новые заказы</h2>
+              <div class="console-list" id="freshOrders"></div>
+            </article>
+            <article class="console-card">
+              <h2>Картины под контролем</h2>
+              <div class="console-list" id="trackedPaintings"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="console-panel" data-panel="works">
+          <div class="dual-grid console-grid-top">
+            <article class="console-card">
+              <h2>Карточка картины</h2>
+              <form class="stack" id="paintingForm">
+                <input type="hidden" name="id">
+                <label class="field">
+                  <span>Название</span>
+                  <input class="input" name="title" required>
+                </label>
+                <label class="field">
+                  <span>Художник</span>
+                  <input class="input" name="artist" required>
+                </label>
+                <div class="grid-2">
+                  <label class="field">
+                    <span>Стиль</span>
+                    <select class="select" name="style" id="paintingStyleSelect"></select>
+                  </label>
+                  <label class="field">
+                    <span>Год</span>
+                    <input class="input" name="year" type="number" min="2000" max="2035" required>
+                  </label>
+                </div>
+                <div class="grid-2">
+                  <label class="field">
+                    <span>Размер</span>
+                    <input class="input" name="size" placeholder="90 x 70 см" required>
+                  </label>
+                  <label class="field">
+                    <span>Цена</span>
+                    <input class="input" name="price" type="number" min="0" step="1000" required>
+                  </label>
+                </div>
+                <div class="grid-2">
+                  <label class="field">
+                    <span>Техника</span>
+                    <input class="input" name="medium" required>
+                  </label>
+                  <label class="field">
+                    <span>Статус</span>
+                    <select class="select" name="status">
+                      <option value="available">Доступна</option>
+                      <option value="reserved">В резерве</option>
+                      <option value="sold">Продана</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="field">
+                    <span>Или свой файл</span>
+                  <input class="input" id="paintingImageFile" name="imageFile" type="file" accept=".png,.jpg,.jpeg,.jfif,.webp,.svg,image/*">
+                </label>
+                <label class="field">
+                  <span>Ссылка на изображение</span>
+                  <input class="input" name="image" placeholder="./studio/media/paintings/sand-echo.svg">
+                </label>
+                <label class="field">
+                  <span>Короткое описание</span>
+                  <textarea class="textarea" name="summary" required></textarea>
+                </label>
+                <label class="field">
+                  <span>Полное описание</span>
+                  <textarea class="textarea" name="description" required></textarea>
+                </label>
+                <label class="check-line">
+                  <input name="featured" type="checkbox" value="1">
+                  <span>Показывать в начале каталога</span>
+                </label>
+                <div class="inline-actions">
+                  <button class="action action-primary" type="submit">Сохранить картину</button>
+                  <button class="action action-muted" id="paintingReset" type="button">Очистить форму</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="console-card">
+              <h2>Все картины</h2>
+              <div class="console-list" id="paintingAdminList"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="console-panel" data-panel="orders">
+          <article class="console-card">
+            <h2>Заказы покупателей</h2>
+            <div class="console-list" id="orderAdminList"></div>
+          </article>
+        </section>
+
+        <section class="console-panel" data-panel="buyers">
+          <div class="dual-grid">
+            <article class="console-card">
+              <h2>Покупатели</h2>
+              <div class="console-list" id="buyerAdminList"></div>
+            </article>
+            <article class="console-card">
+              <h2>Памятка</h2>
+              <p>Перед удалением покупателя проверьте его активные заказы и статус интересующих его работ.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <div class="flash-zone" id="flashZone"></div>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+[
+    {
+        "id":  "order-rose-grid",
+        "paintingId":  "painting-rose-grid",
+        "customerUserId":  "account-buyer-demo",
+        "customerName":  "Дарья Савина",
+        "phone":  "+7 (916) 320-10-44",
+        "city":  "Санкт-Петербург",
+        "note":  "Нужна доставка и подбор рамы в светлом дубе.",
+        "status":  "new",
+        "createdAt":  "2026-04-18T14:20:00.000Z"
+    }
+]

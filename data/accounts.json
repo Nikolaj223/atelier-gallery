@@ -1,0 +1,22 @@
+[
+    {
+        "id":  "account-admin",
+        "role":  "admin",
+        "name":  "Яна Николаева",
+        "email":  "admin@atelier-marea.test",
+        "password":  "gallery2026",
+        "phone":  "+7 (910) 555-84-12",
+        "city":  "Москва",
+        "createdAt":  "2026-04-10T10:00:00.000Z"
+    },
+    {
+        "id":  "account-buyer-demo",
+        "role":  "buyer",
+        "name":  "Дарья Савина",
+        "email":  "buyer@atelier-marea.test",
+        "password":  "canvas2026",
+        "phone":  "+7 (916) 320-10-44",
+        "city":  "Санкт-Петербург",
+        "createdAt":  "2026-04-12T13:40:00.000Z"
+    }
+]

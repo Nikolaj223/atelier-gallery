@@ -1,0 +1,52 @@
+.flash-zone {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: grid;
+  gap: 10px;
+  width: min(340px, calc(100vw - 28px));
+}
+
+.flash {
+  border-radius: 18px;
+  padding: 14px 16px;
+  color: #fffaf2;
+  background: rgba(39, 30, 24, 0.92);
+  box-shadow: 0 18px 42px rgba(39, 30, 24, 0.28);
+  animation: flash-in 0.2s ease both;
+}
+
+.flash-success {
+  background: rgba(38, 88, 69, 0.94);
+}
+
+.flash-warning {
+  background: rgba(158, 95, 43, 0.94);
+}
+
+.flash-error {
+  background: rgba(139, 54, 43, 0.95);
+}
+
+.flash.is-out {
+  animation: flash-out 0.22s ease both;
+}
+
+@keyframes flash-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flash-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

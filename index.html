@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Atelier Marea · Галерея картин</title>
+    <meta
+      name="description"
+      content="Галерея авторской живописи с каталогом работ, кабинетом покупателя и отдельной панелью управления."
+    >
+    <link rel="stylesheet" href="./studio/css/gallery.css">
+    <link rel="stylesheet" href="./modules/flash/flash.css">
+    <link rel="stylesheet" href="./screens/showroom/showroom.css">
+    <script src="./core/helpers/ui.js" defer></script>
+    <script src="./core/content/source.js" defer></script>
+    <script src="./core/storage/vault.js" defer></script>
+    <script src="./core/session/session.js" defer></script>
+    <script src="./modules/flash/flash.js" defer></script>
+    <script src="./screens/showroom/showroom.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="wrap topbar-inner">
+          <a class="identity" href="#start">
+            <span class="identity-mark">AM</span>
+            <span class="identity-copy">
+              <strong id="brandName">Atelier Marea</strong>
+              <span id="brandTagline">Галерея авторской живописи</span>
+            </span>
+          </a>
+
+          <nav class="main-nav" aria-label="Навигация">
+            <a href="#catalog">Каталог</a>
+            <a href="#reserve">Заказ</a>
+            <a href="#cabinet">Кабинет</a>
+            <a href="#artists">Художники</a>
+            <a id="backofficeLink" href="./backoffice.html" hidden>Панель управления</a>
+            <button id="signOutButton" type="button" hidden>Выйти</button>
+            <span id="sessionBadge" class="session-badge" hidden></span>
+          </nav>
+        </div>
+      </header>
+
+      <main id="start">
+        <section class="hero-strip">
+          <div class="wrap hero-grid">
+            <div class="hero-copy">
+              <p class="section-tag" id="heroEyebrow">Галерея авторской живописи</p>
+              <h1 id="heroTitle">Картины, которые собирают пространство</h1>
+              <p class="hero-text" id="heroText">
+                Светлая подборка работ для дома, кабинета и коллекции с аккуратной подачей и понятным оформлением заказа.
+              </p>
+              <div class="hero-actions">
+                <a class="action action-primary" href="#catalog" id="heroActionPrimary">Смотреть каталог</a>
+                <a class="action action-muted" href="#reserve" id="heroActionSecondary">Оставить заявку</a>
+              </div>
+              <div class="mini-metrics" id="miniMetrics"></div>
+            </div>
+
+            <div class="hero-stage">
+              <article class="frame frame-main">
+                <img id="heroPaintingMain" src="" alt="Картина из основной подборки">
+              </article>
+              <article class="frame frame-side">
+                <img id="heroPaintingSide" src="" alt="Картина из сезонной подборки">
+              </article>
+              <div class="campaign-card">
+                <span id="campaignLabel">Новая развеска</span>
+                <strong id="campaignTitle">Спокойные акценты и крупный формат</strong>
+                <p id="campaignText">Подборка для светлых интерьеров, переговорных и приватных кабинетов.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-tight">
+          <div class="wrap">
+            <div class="advantage-row" id="benefitRow"></div>
+          </div>
+        </section>
+
+        <section class="section" id="catalog">
+          <div class="wrap">
+            <div class="section-head">
+              <div>
+                <p class="section-tag">Каталог</p>
+                <h2>Картины в продаже</h2>
+              </div>
+              <p>Выбирайте формат, настроение и работу, которая лучше всего подойдёт вашему пространству.</p>
+            </div>
+
+            <div class="control-rack">
+              <label class="field">
+                <span>Поиск</span>
+                <input class="input" id="paintingSearch" type="search" placeholder="Название, художник, техника">
+              </label>
+              <label class="field">
+                <span>Стиль</span>
+                <select class="select" id="styleFilter"></select>
+              </label>
+              <label class="field">
+                <span>Статус</span>
+                <select class="select" id="stockFilter">
+                  <option value="all">Все</option>
+                  <option value="available">Только доступные</option>
+                  <option value="reserved">Только резерв</option>
+                  <option value="sold">Только проданные</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Сортировка</span>
+                <select class="select" id="sortFilter">
+                  <option value="featured">Сначала избранные</option>
+                  <option value="price-asc">Цена по возрастанию</option>
+                  <option value="price-desc">Цена по убыванию</option>
+                  <option value="title">По названию</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="gallery-grid" id="catalogGrid"></div>
+          </div>
+        </section>
+
+        <section class="section" id="reserve">
+          <div class="wrap">
+            <div class="section-head">
+              <div>
+                <p class="section-tag">Заказ</p>
+                <h2>Оставить заявку</h2>
+              </div>
+              <p>Выберите картину и оставьте контакты, а галерея свяжется для подтверждения.</p>
+            </div>
+
+            <div class="reserve-grid">
+              <aside class="card account-shell">
+                <div id="authPanels">
+                  <div class="switcher" role="tablist" aria-label="Вход или регистрация">
+                    <button class="switcher-btn is-active" type="button" data-auth-screen="login">Вход</button>
+                    <button class="switcher-btn" type="button" data-auth-screen="register">Регистрация</button>
+                  </div>
+
+                  <form class="stack" id="loginPanel">
+                    <label class="field">
+                      <span>E-mail</span>
+                      <input class="input" name="email" type="email" autocomplete="email" required>
+                    </label>
+                    <label class="field">
+                      <span>Пароль</span>
+                      <input class="input" name="password" type="password" autocomplete="current-password" required>
+                    </label>
+                    <button class="action action-primary" type="submit">Войти</button>
+                    <p class="small-note">После входа откроется оформление заказа и личный кабинет.</p>
+                  </form>
+
+                  <form class="stack" id="registerPanel" hidden>
+                    <label class="field">
+                      <span>Имя</span>
+                      <input class="input" name="name" autocomplete="name" required>
+                    </label>
+                    <label class="field">
+                      <span>Телефон</span>
+                      <input class="input" name="phone" type="tel" autocomplete="tel" required>
+                    </label>
+                    <label class="field">
+                      <span>Город</span>
+                      <input class="input" name="city" autocomplete="address-level2" required>
+                    </label>
+                    <label class="field">
+                      <span>E-mail</span>
+                      <input class="input" name="email" type="email" autocomplete="email" required>
+                    </label>
+                    <label class="field">
+                      <span>Пароль</span>
+                      <input class="input" name="password" type="password" autocomplete="new-password" minlength="6" required>
+                    </label>
+                    <button class="action action-primary" type="submit">Создать кабинет</button>
+                  </form>
+                </div>
+
+                <div class="buyer-card" id="buyerCard" hidden></div>
+              </aside>
+
+              <section class="card reserve-card">
+                <div class="gate" id="orderGate">
+                  <strong>Войдите, чтобы открыть форму заказа</strong>
+                  <span>После входа можно выбрать работу и отправить заявку.</span>
+                </div>
+
+                <form class="stack" id="orderForm" hidden>
+                  <label class="field">
+                    <span>Картина</span>
+                    <select class="select" id="paintingSelect" name="paintingId" required></select>
+                  </label>
+                  <label class="field">
+                    <span>Телефон</span>
+                    <input class="input" name="phone" type="tel" required>
+                  </label>
+                  <label class="field">
+                    <span>Город</span>
+                    <input class="input" name="city" required>
+                  </label>
+                  <label class="field">
+                    <span>Комментарий</span>
+                    <textarea class="textarea" name="note" placeholder="Например: удобное время связи, пожелания по доставке или показу."></textarea>
+                  </label>
+                  <div class="inline-actions">
+                    <button class="action action-primary" type="submit">Отправить заявку</button>
+                    <span class="soft-sync" id="syncMarker">После отправки мы свяжемся с вами.</span>
+                  </div>
+                </form>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="cabinet">
+          <div class="wrap">
+            <div class="section-head">
+              <div>
+                <p class="section-tag">Кабинет</p>
+                <h2>Мои заказы</h2>
+              </div>
+              <p>Здесь собирается история оформленных заявок и текущие статусы.</p>
+            </div>
+
+            <div id="cabinetGuest" class="empty-box">Войдите или зарегистрируйтесь, чтобы увидеть свои заказы.</div>
+
+            <div class="cabinet-grid" id="cabinetBuyer" hidden>
+              <article class="card profile-card" id="profileCard"></article>
+              <article class="card">
+                <div class="order-counter" id="orderCounter">0 заказов</div>
+                <div class="order-list" id="buyerOrders"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-tight" id="artists">
+          <div class="wrap">
+            <div class="section-head">
+              <div>
+                <p class="section-tag">Художники</p>
+                <h2>Авторы подборки</h2>
+              </div>
+              <p>Небольшой состав авторов с разным ритмом, цветом и масштабом работы.</p>
+            </div>
+
+            <div class="artist-grid" id="artistGrid"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer-bar">
+        <div class="wrap footer-grid">
+          <div class="footer-panel footer-brand-block">
+            <strong id="footerBrand">Atelier Marea</strong>
+            <p class="footer-summary" id="footerSummary">Галерея авторской живописи для дома, кабинета и коллекции.</p>
+          </div>
+          <div class="footer-panel footer-column">
+            <span class="footer-title">Контакты</span>
+            <span class="footer-link footer-static" id="footerAddress">Москва, Малый Кисельный переулок, 9</span>
+            <a class="footer-link" id="footerPhone" href="tel:+74952401988">+7 (495) 240-19-88</a>
+            <a class="footer-link" id="footerEmail" href="mailto:hello@atelier-marea.test">hello@atelier-marea.test</a>
+            <span class="footer-link footer-static" id="footerHours">Вт-Вс, 11:00-20:00</span>
+          </div>
+          <div class="footer-panel footer-column">
+            <span class="footer-title">Мессенджеры</span>
+            <a class="footer-link" id="footerTelegram" href="https://t.me/atelier_marea" target="_blank" rel="noreferrer">Telegram · @atelier_marea</a>
+            <a class="footer-link" id="footerWhatsapp" href="https://wa.me/74952401988" target="_blank" rel="noreferrer">WhatsApp · +7 (495) 240-19-88</a>
+            <a class="footer-link" id="footerVk" href="https://vk.com/atelier_marea" target="_blank" rel="noreferrer">VK · vk.com/atelier_marea</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <dialog class="detail-dialog" id="detailDialog">
+      <button class="dialog-close" id="detailClose" type="button" aria-label="Закрыть">×</button>
+      <article class="detail-card" id="detailCard"></article>
+    </dialog>
+
+    <div class="flash-zone" id="flashZone"></div>
+  </body>
+</html>
